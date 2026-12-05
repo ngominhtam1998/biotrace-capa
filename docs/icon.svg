@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="BioTrace CAPA Logo">
+  <defs>
+    <linearGradient id="btTeal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F766E"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#btTeal)"/>
+  <path d="M16 33h8l4-11 7 22 5-13h8" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="16" cy="33" r="3.2" fill="#99F6E4"/>
+  <circle cx="48" cy="31" r="3.2" fill="#99F6E4"/>
+  <circle cx="32" cy="14" r="2.6" fill="#FFFFFF" opacity="0.85"/>
+  <circle cx="32" cy="50" r="2.6" fill="#FFFFFF" opacity="0.85"/>
+</svg>

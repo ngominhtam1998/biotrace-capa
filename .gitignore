@@ -1,0 +1,14 @@
+node_modules/
+.env
+*.env
+.private/
+*.log
+tmp_video/
+media/*.mp4
+frames_*/
+clips/
+audio/
+*.wav
+video_raw.mp4
+.DS_Store
+Thumbs.db

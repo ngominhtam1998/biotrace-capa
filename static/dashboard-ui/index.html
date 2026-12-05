@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BioTrace CAPA — FDA 21 CFR Part 11, ISO 13485 &amp; Atlassian Teamwork Graph Control Tower</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-logo" src="./icon.svg" alt="BioTrace CAPA">
+        <div>
+          <h1 class="brand-title">
+            BioTrace CAPA
+            <span class="pill pill-teal">FDA 21 CFR Part 11 · ISO 13485</span>
+          </h1>
+          <p class="brand-sub">Design History File Traceability, Cryptographic E-Signature Audit &amp; Atlassian Teamwork Graph Regulatory Control Tower</p>
+        </div>
+      </div>
+      <div class="topbar-badges">
+        <span class="pill pill-emerald" id="runs-on-badge"><span class="dot"></span>Runs on Atlassian · 0 Egress</span>
+        <span class="pill pill-teal" id="twg-badge"><span class="dot"></span>Teamwork Graph API</span>
+        <span class="pill" id="runtime-badge">Sandbox Mode</span>
+      </div>
+    </header>
+
+    <section class="scenario-bar" id="scenario-bar" aria-label="MedTech CAPA Regulatory Scenarios"></section>
+
+    <div class="tamper-banner" id="tamper-banner" role="alert">
+      <div>
+        <strong>21 CFR PART 11 TAMPER DETECTED:</strong>
+        <span id="tamper-banner-text">1-byte silent modification broke SHA-256 record digest binding across signed entries.</span>
+      </div>
+      <button class="btn btn-danger" id="restore-tamper-banner-btn" type="button">Restore Verified Record</button>
+    </div>
+
+    <section class="kpi-grid" id="kpi-grid" aria-label="Regulatory Readiness Summary"></section>
+
+    <nav class="nav-tabs" role="tablist" aria-label="BioTrace CAPA Views">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="view-graph" id="tab-graph">
+        1. Blast-Radius Graph <span class="tab-count" id="count-graph">0</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="view-gate" id="tab-gate">
+        2. ISO 13485 Clause Gate <span class="tab-count" id="count-gate">7</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="view-part11" id="tab-part11">
+        3. Part 11 E-Signature Ledger <span class="tab-count" id="count-part11">0</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="view-twg" id="tab-twg">
+        4. Teamwork Graph GraphQL <span class="tab-count">4</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="view-dossier" id="tab-dossier">
+        5. FDA Dossier &amp; ADF Export
+      </button>
+    </nav>
+
+    <!-- VIEW 1: Teamwork Graph Blast-Radius Map -->
+    <section class="view-panel active" id="view-graph" role="tabpanel">
+      <div class="graph-layout">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Atlassian Teamwork Graph — Cross-Product CAPA Lineage &amp; Blast Radius</h2>
+              <p class="card-sub">Multi-hop BFS/DFS traversal across Jira CAPAs, Confluence SOPs/VoEs, Device Lots &amp; QA Reviewers. Click any ARI node to inspect.</p>
+            </div>
+            <span class="pill pill-teal mono" id="graph-hop-pill">Max 3 Hops</span>
+          </div>
+          <div class="svg-stage" id="svg-graph-container"></div>
+          <div class="graph-legend">
+            <span class="legend-item"><span class="legend-swatch" style="background:#0F766E"></span>Jira CAPA</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#0284C7"></span>Confluence SOP / VoE</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#7C3AED"></span>Device Lot Asset</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#334155"></span>Atlassian QA Reviewer</span>
+            <span class="legend-item"><span class="legend-line"></span>Verified Edge</span>
+            <span class="legend-item"><span class="legend-line dashed"></span>Stale / Broken Traceability</span>
+          </div>
+        </div>
+
+        <aside class="card" id="node-inspector">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" id="inspector-title">ARI Node Inspector</h2>
+              <p class="card-sub" id="inspector-sub">Click any node in the Teamwork Graph map</p>
+            </div>
+            <span class="pill pill-teal mono" id="inspector-hop">HOP 0</span>
+          </div>
+          <div class="ari-box" id="inspector-ari">ari:cloud:jira:...</div>
+          <ul class="detail-list" id="inspector-details"></ul>
+          <h3 style="font-size:13px;margin:14px 0 6px;color:var(--ink-primary);">Active Traceability Findings</h3>
+          <div class="finding-list" id="graph-findings"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 2: CAPA & ISO 13485 Clause Gate -->
+    <section class="view-panel" id="view-gate" role="tabpanel">
+      <div class="gate-layout">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">FDA 21 CFR / ISO 13485 / IEC 62304 Statutory Clause Gate</h2>
+              <p class="card-sub" id="gate-headline-sub">Deterministic 7-clause regulatory gate evaluation</p>
+            </div>
+            <span class="pill" id="gate-verdict-pill">CAPA_HOLD</span>
+          </div>
+          <div class="table-wrap">
+            <table class="clinical-table">
+              <thead>
+                <tr>
+                  <th>Clause</th>
+                  <th>Control Requirement</th>
+                  <th>Status</th>
+                  <th>Weight</th>
+                  <th>Verification Evidence</th>
+                </tr>
+              </thead>
+              <tbody id="clause-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Controlled CAPA Dossier Context</h2>
+              <p class="card-sub" id="case-site-sub">Manufacturing site &amp; risk classification</p>
+            </div>
+          </div>
+          <ul class="detail-list" id="case-metadata-list"></ul>
+          <h3 style="font-size:13px;margin:14px 0 6px;color:var(--ink-primary);">Root Cause &amp; CAPA Plan</h3>
+          <p id="case-root-cause" style="font-size:12px;color:var(--ink-secondary);margin:0 0 8px;"></p>
+          <p id="case-capa-plan" style="font-size:12px;color:var(--ink-secondary);margin:0 0 12px;"></p>
+          <h3 style="font-size:13px;margin:12px 0 8px;color:var(--ink-primary);">Required Remediation Gate</h3>
+          <div id="remediation-list"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 3: 21 CFR Part 11 E-Signature Ledger -->
+    <section class="view-panel" id="view-part11" role="tabpanel">
+      <div class="card">
+        <div class="part11-toolbar">
+          <div>
+            <div style="font-size:12px;font-weight:700;color:var(--ink-primary);">Live Controlled Record SHA-256 Digest (21 CFR 11.70 Binding)</div>
+            <div class="mono" id="part11-live-digest" style="font-size:11.5px;color:var(--teal-deep);margin-top:2px;word-break:break-all;"></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-danger-outline" id="toggle-tamper-btn" type="button">Simulate 1-Byte Record Tamper</button>
+            <button class="btn" id="reset-ledger-btn" type="button">Reset Baseline Ledger</button>
+          </div>
+        </div>
+
+        <div class="part11-layout">
+          <div>
+            <div class="card-header" style="margin-bottom:10px;">
+              <div>
+                <h2 class="card-title">Cryptographic SHA-256 Hash-Chained Electronic Signatures</h2>
+                <p class="card-sub">Enforces genesis chaining, payload digest binding, monotonic UTC timestamps &amp; Author != QA independence.</p>
+              </div>
+              <span class="pill" id="part11-status-pill">VERIFIED_CHAIN</span>
+            </div>
+            <div class="sig-chain" id="sig-chain-list"></div>
+          </div>
+
+          <aside class="card" style="background:#FAFCFD;box-shadow:none;">
+            <h3 class="card-title" style="margin-bottom:4px;">Append 21 CFR Part 11 Signature</h3>
+            <p class="card-sub" style="margin-bottom:12px;">Test live SHA-256 hash chaining or QA independence enforcement.</p>
+            <form id="sign-form">
+              <div class="field">
+                <label for="sig-meaning">Meaning of Signature (21 CFR 11.50)</label>
+                <select id="sig-meaning">
+                  <option value="Regulatory_Release">Regulatory_Release</option>
+                  <option value="QA_Review">QA_Review</option>
+                  <option value="Author">Author</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="sig-name">Signer Full Name</label>
+                <input id="sig-name" type="text" value="Nadia Chen, VP RA/QA" required>
+              </div>
+              <div class="field">
+                <label for="sig-role">Regulatory Title</label>
+                <input id="sig-role" type="text" value="VP Regulatory Affairs & Quality" required>
+              </div>
+              <div class="field">
+                <label for="sig-account">Atlassian Account ID</label>
+                <input id="sig-account" type="text" value="712020:b842d3e5-3552-4a4c-8444-10482a910008" required>
+              </div>
+              <button class="btn btn-primary" type="submit" style="width:100%;justify-content:center;">Sign &amp; Append SHA-256 Block</button>
+            </form>
+            <div id="part11-violations" style="margin-top:12px;"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: Teamwork Graph GraphQL Explorer -->
+    <section class="view-panel" id="view-twg" role="tabpanel">
+      <div class="twg-layout">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Teamwork Graph Queries</h2>
+              <p class="card-sub">Granular read:graph:* scopes</p>
+            </div>
+          </div>
+          <div class="query-list" id="twg-query-list"></div>
+          <button class="btn btn-primary" id="run-twg-btn" type="button" style="width:100%;justify-content:center;margin-top:12px;">Execute Teamwork Graph Query</button>
+          <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border-hairline);font-size:11.5px;color:var(--ink-muted);">
+            <div><strong>Runtime SDK:</strong> <span class="mono">@forge/api v8.5.1</span></div>
+            <div style="margin-top:4px;"><strong>Method:</strong> <span class="mono">requestTeamworkGraph()</span></div>
+            <div style="margin-top:4px;"><strong>Egress Domains:</strong> <span class="mono" style="color:var(--emerald);font-weight:700;">0 (Runs on Atlassian)</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" id="twg-active-title">Teamwork Graph Query Inspector</h2>
+              <p class="card-sub mono" id="twg-active-meta">Endpoint &amp; required scopes</p>
+            </div>
+            <span class="pill pill-teal mono" id="twg-mode-pill">ARI PAYLOAD READY</span>
+          </div>
+          <div class="code-grid">
+            <div>
+              <div style="font-size:11.5px;font-weight:700;color:var(--ink-secondary);margin-bottom:5px;">GraphQL Query &amp; Variables</div>
+              <pre class="code-block" id="twg-query-code"></pre>
+            </div>
+            <div>
+              <div style="font-size:11.5px;font-weight:700;color:var(--ink-secondary);margin-bottom:5px;">Teamwork Graph ARI Response</div>
+              <pre class="code-block" id="twg-response-code"></pre>
+            </div>
+          </div>
+          <div style="margin-top:12px;">
+            <div style="font-size:11.5px;font-weight:700;color:var(--ink-secondary);margin-bottom:5px;">Forge manifest.yml (10 Granular Teamwork Graph Scopes · Zero External Egress)</div>
+            <pre class="code-block" id="manifest-preview" style="max-height:200px;"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: FDA Inspection Dossier & ADF Export -->
+    <section class="view-panel" id="view-dossier" role="tabpanel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">FDA Inspection Readiness Dossier &amp; Jira ADF v1 Export</h2>
+            <p class="card-sub">Design History File (DHF) Traceability Matrix persisted in @forge/kvs and exportable as Markdown or Jira ADF comment.</p>
+          </div>
+          <div class="dossier-actions">
+            <button class="btn btn-primary" id="dossier-mode-md" type="button">Markdown Dossier</button>
+            <button class="btn" id="dossier-mode-adf" type="button">Jira ADF v1 JSON</button>
+            <button class="btn" id="copy-dossier-btn" type="button">Copy to Clipboard</button>
+            <button class="btn" id="download-dossier-btn" type="button">Download File</button>
+            <button class="btn btn-primary" id="post-jira-btn" type="button">Post ADF to Jira Issue</button>
+          </div>
+        </div>
+        <pre class="code-block" id="dossier-output" style="max-height:520px;"></pre>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
