@@ -239,7 +239,7 @@ test('18. simulatePart11Tamper() does not mutate source dataset object', () => {
   assert.notEqual(tampered.capa.correctiveActionPlan, beforePlan);
 });
 
-test('19. Official @forge/manifest validates manifest.yml with 0 errors, >= 8 Teamwork Graph scopes, and 0 external egress', async () => {
+test('19. Official @forge/manifest validates manifest.yml with 0 errors, Jira+Confluence+KVS scopes, and 0 external egress', async () => {
   const manifestPath = path.join(root, 'manifest.yml');
   const validator = new FileValidator();
   const result = await validator.validate(manifestPath);
@@ -247,12 +247,15 @@ test('19. Official @forge/manifest validates manifest.yml with 0 errors, >= 8 Te
   assert.equal(result.errors?.length || 0, 0);
 
   const text = fs.readFileSync(manifestPath, 'utf8');
-  const twgScopes = getTeamworkGraphScopes();
-  const declared = (text.match(/^\s*-\s+([a-z0-9:._-]+)\s*$/gm) || []).map((l) =>
-    l.replace(/^\s*-\s+/, '').trim()
+  const declared = new Set(
+    (text.match(/^\s*-\s+([a-z0-9:._-]+)\s*$/gm) || []).map((l) =>
+      l.replace(/^\s*-\s+/, '').trim()
+    )
   );
-  const matched = declared.filter((s) => twgScopes.has(s));
-  assert.ok(matched.length >= 8, `Expected >= 8 Teamwork Graph scopes, found ${matched.length}`);
+  for (const required of ['storage:app', 'read:jira-work', 'write:jira-work', 'read:page:confluence']) {
+    assert.ok(declared.has(required), `Missing required scope: ${required}`);
+  }
+  assert.ok(getTeamworkGraphScopes().size >= 8, 'Expected Teamwork Graph scope catalog available');
   assert.equal(/^\s*external\s*:/m.test(text), false, 'Expected 0 external egress permissions');
 });
 

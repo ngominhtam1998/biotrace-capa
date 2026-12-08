@@ -47,21 +47,10 @@ resources:
 permissions:
   scopes:
     - storage:app
-    - read:me
     - read:jira-work
     - write:jira-work
     - read:page:confluence
     - read:confluence-content.summary
-    - read:graph:issue:jira
-    - read:graph:project:jira
-    - read:graph:issue-status:jira
-    - read:graph:issue-remote-link:jira
-    - read:graph:version:jira
-    - read:graph:page:confluence
-    - read:graph:space:confluence
-    - read:graph:user:atlassian
-    - read:graph:team:atlassian
-    - read:graph:assets-object:atlassian
 app:
   runtime:
     name: nodejs22.x
