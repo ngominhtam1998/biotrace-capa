@@ -1,7 +1,7 @@
 /**
  * BioTrace CAPA — Atlassian Teamwork Graph & Cross-Product Lineage Service
- * Executes genuine Atlassian Teamwork Graph queries via api.asUser().requestTeamworkGraph()
- * and Atlassian GraphQL GraphStore via api.asUser().requestGraph(), with deterministic
+ * Executes genuine Atlassian Teamwork Graph queries via api.asApp().requestTeamworkGraph()
+ * and Atlassian GraphQL GraphStore via api.asApp().requestGraph(), with deterministic
  * regulatory graph fallback when the tenant has no linked clinical CAPA issues yet.
  */
 
@@ -18,7 +18,7 @@ const TWG_ECHO_QUERY = `query biotrace_twgHealthCheck {
 export async function probeTeamworkGraph() {
   const started = Date.now();
   try {
-    const response = await api.asUser().requestTeamworkGraph(
+    const response = await api.asApp().requestTeamworkGraph(
       TWG_ECHO_QUERY,
       {},
       'biotrace_twgHealthCheck'
@@ -69,7 +69,7 @@ export async function executeTeamworkGraphQuery({ queryId = 'curated-user-capa',
   try {
     let response;
     if (template.id === 'curated-user-capa') {
-      response = await api.asUser().requestTeamworkGraph(
+      response = await api.asApp().requestTeamworkGraph(
         template.query,
         { userId: resolvedVars.userId, first: resolvedVars.first },
         'biotrace_userAssignedCapas'
@@ -81,7 +81,7 @@ export async function executeTeamworkGraphQuery({ queryId = 'curated-user-capa',
           : template.id === 'graphstore-user-sop'
             ? { pageAri: resolvedVars.pageAri, first: resolvedVars.first }
             : { capaAri: resolvedVars.capaAri };
-      response = await api.asUser().requestGraph(template.query, graphqlVars);
+      response = await api.asApp().requestGraph(template.query, graphqlVars);
     }
     liveStatus = response.status;
     const json = await response.json();
@@ -115,7 +115,7 @@ export async function executeTeamworkGraphQuery({ queryId = 'curated-user-capa',
 export async function fetchLiveJiraIssueSummary(issueKey) {
   if (!issueKey) return null;
   try {
-    const res = await api.asUser().requestJira(
+    const res = await api.asApp().requestJira(
       route`/rest/api/3/issue/${issueKey}?fields=summary,status,assignee,updated,issuetype`,
       { headers: { Accept: 'application/json' } }
     );
@@ -140,7 +140,7 @@ export async function fetchLiveJiraIssueSummary(issueKey) {
 export async function fetchLiveConfluencePageSummary(pageId) {
   if (!pageId) return null;
   try {
-    const res = await api.asUser().requestConfluence(
+    const res = await api.asApp().requestConfluence(
       route`/wiki/api/v2/pages/${pageId}`,
       { headers: { Accept: 'application/json' } }
     );
@@ -165,7 +165,7 @@ export async function postJiraDossierComment(issueKey, adfBody) {
     return { posted: false, reason: 'No active Jira issue key in context.' };
   }
   try {
-    const res = await api.asUser().requestJira(
+    const res = await api.asApp().requestJira(
       route`/rest/api/3/issue/${issueKey}/comment`,
       {
         method: 'POST',
