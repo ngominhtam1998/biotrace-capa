@@ -3,7 +3,8 @@
  * 100% Forge-hosted nodejs22.x compute & @forge/kvs storage (zero external egress).
  */
 
-import Resolver from '@forge/resolver';
+import ResolverPkg from '@forge/resolver';
+const Resolver = ResolverPkg.default || ResolverPkg;
 import {
   REGULATORY_SCENARIOS,
   TEAMWORK_GRAPH_QUERIES,
